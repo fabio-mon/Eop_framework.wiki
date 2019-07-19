@@ -41,8 +41,44 @@ If you want a full overview of the available options, run:
 **NOTE** that all the provided path **must be absolute**
 
 ###  Set the ECALELF ntuples to be used in calibration.py
-Since the calibration should run once a year on a unique set of ntuples, this setting is hard-coded in `python/calibration.py`.    
-Assume that you need to run on all the ntuples `/eos/cms/store/group/dpg_ecal/alca_ecalcalib/ecalelf/ntuples/13TeV/ALCARERECO/102X_dataRun2_Sep2018Rereco_harnessCorr_newReg/EGamma-*/*/*/pedNoise/unmerged/ntuple-*.root`
+Since the calibration should run once a year on a unique set of ntuples, **this setting is hard-coded** in `python/calibration.py`.    
+To run the calibration **you need pairs of** two different ntuples:
+* _selected_ ntuples: contains the basic info of the reconstructed electrons
+* _extraCalibTree_ ntuples: contains the rechit quantities of the reconstructed electrons    
+    
+The event number, time, lumisection, and run number of each (_selected_,_extraCalibTree_) pair should match exactly.      
+
+**You can choose to run using one of** the two following versions of the ntuples:
+* _unmerged_: it's basically the output of the different ECALELF jobs. There are about 10<sup>2</sup> - 10<sup>3</sup> unmerged ntuples per year. They can be found in:     
+`<path_to_ntuples>/unmerged/ntuple-<ntupleID>.root` (_selected_ ntuple)    
+`<path_to_ntuples>/unmerged/extraCalibTree-<ntuplesID>.root` (_extraCalibTree_ ntuple)     
+* _merged_: it's the result of the merging of the _unmerged_ ntuples. There are about 10 - 20 merged ntuples per year. Their prefix changed since 2018:     
+Before 2018:     
+`<path_to_ntuples>/SingleElectron<ntupleID>.root` (_selected_ ntuple)    
+`<path_to_ntuples>/extraCalibTree-SingleElectron<ntuplesID>.root` (_extraCalibTree_ ntuple)     
+`<path_to_ntuples>/DoubleEG<ntupleID>.root` (_selected_ ntuple)    
+`<path_to_ntuples>/extraCalibTree-DoubleEG<ntuplesID>.root` (_extraCalibTree_ ntuple)     
+Since 2018:     
+`<path_to_ntuples>/EGamma<ntupleID>.root` (_selected_ ntuple)    
+`<path_to_ntuples>/extraCalibTree-EGamma<ntuplesID>.root` (_extraCalibTree_ ntuple)     
+
+I **suggest to run on the _unmerged_ ntuples** because the calibration is much faster (the splitting of the jobs is per file) and because they are safer (the merging often fails and produces corrupted ntuples)     
+
+**EXAMPLE**      
+Assume that you need to run on all the ntuples     
+`/eos/cms/store/group/dpg_ecal/alca_ecalcalib/ecalelf/ntuples/13TeV/ALCARERECO/102X_dataRun2_Sep2018Rereco_harnessCorr_newReg/EGamma-*/*/*/pedNoise/unmerged/ntuple-*.root`     
+and the corresponding _extracalibTree_ :     
+`/eos/cms/store/group/dpg_ecal/alca_ecalcalib/ecalelf/ntuples/13TeV/ALCARERECO/102X_dataRun2_Sep2018Rereco_harnessCorr_newReg/EGamma-*/*/*/pedNoise/unmerged/extraCalibTree-*.root`    
+Then you have to set:      
+
+[`ntuple_dir = "/eos/cms/store/group/dpg_ecal/alca_ecalcalib/ecalelf/ntuples/13TeV/ALCARERECO/102X_dataRun2_Sep2018Rereco_harnessCorr_newReg/"`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L20)     
+  
+[`tag_list = ["Run2018A","Run2018B","Run2018C","Run2018D"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L22) any string that you can find in the paths/name of your ntuples, eg., `tag_list = ["EGamma"]` could be another possibility      
+
+[`ntuples_type = "unmerged"`](missing link)       
+
+Furthermore, if you want to ignore some ntuples matching the provided tags, e.g., you have some ntuples in the subfolder `osolete/`, you can set:      
+[`ignored_ntuples_label_list = ["obsolete"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L24)
 
 ###  Make the template config file
 ###  Run the momentum calibration
