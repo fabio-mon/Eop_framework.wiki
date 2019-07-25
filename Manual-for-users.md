@@ -80,5 +80,6 @@ Then you have to set:
 Furthermore, if you want to ignore some ntuples matching the provided tags, e.g., you have some ntuples in the subfolder `osolete/`, you can set:      
 [`ignored_ntuples_label_list = ["obsolete"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L24)
 
-###  Make the template config file
+###  Make the template config file     
+[Here]() is an example of the template config file.     
 ###  Run the momentum calibration
