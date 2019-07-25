@@ -81,5 +81,17 @@ Furthermore, if you want to ignore some ntuples matching the provided tags, e.g.
 [`ignored_ntuples_label_list = ["obsolete"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L24)
 
 ###  Make the template config file     
-[Here]() is an example of the template config file.     
+[Here](https://github.com/fabio-mon/Eop_framework/blob/master/cfg/template.cfg) is an example of the template config file. The config file format is xml-like, i.e., you can open and close blocks and write options or sub-blocks inside:     
+```    
+<block-name>      
+   option-name option-value       
+   vector-of-options-name option-value1 option value2 ...     
+   <sub-block-name>       
+      other-option-name other-option-value     
+   </sub-block-name>     
+</block-name>      
+```      
+**NOTE:** the CfgManager class, which reads the config file, gives crazy behaviors when you insert tabs in the config file (to be fixed). So be very careful.    
+Important settings to be provided in the configuration file are:
+
 ###  Run the momentum calibration
