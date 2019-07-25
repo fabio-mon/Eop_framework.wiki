@@ -94,7 +94,7 @@ Furthermore, if you want to ignore some ntuples matching the provided tags, e.g.
 **NOTE:** the CfgManager class, which reads the config file, gives crazy behaviors when you insert tabs in the config file (to be fixed). So be very careful.    
 
 Important settings to be provided in the configuration file are:    
-* tree names and the corresponding file names. 
+1. The tree names and the corresponding file names.
 ```
 <Input>
   treelist selected extraCalibTree  #here are the treenames
@@ -108,6 +108,32 @@ Important settings to be provided in the configuration file are:
 </Input>
 ```
 This is indeed a template configuration file because **you have to replace the filenames list with the keywords   `SELECTED_INPUTFILE`, and `EXTRACALIBTREE_INPUTFILE`**, then `calibration.py` will take care of replacing them with the proper filenames list.    
+
+2. The event selection as a string, in the same format that you would provide to the method `TTree::Draw("variable(s)","event_selection")`, for example for barrel calibration:    
+```
+<Input>
+[...]
+  selection 'abs(chargeEle)==1 && fabs(etaSCEle) > 0. && fabs(etaSCEle) < 1.477' #for bad reconstructed electrons, or empty entries in the arrays, the chargeEle is set to a default value far from +-1 (maybe -999)    
+[...] 
+</Input>    
+```
+You can apply any selection on the variables stored in the "selected" or "extraCalibTree" trees.     
+
+3. Calorimeter geometry: you have to provide the file mapping the eta-rings of the endcaps (even if you are running only the barrel calibration). In addition you have to specify the boundaries of the crystal indexing. However, if you provide input ICs to the programs, e.g. after the first iteration of the algorithm, the boundaries are automatically retrieved by the input ICs and what you provide as input is ignored. Here are for example the geometry settings for the barrel:
+```
+<Input>
+[...]
+  ietamin -85
+  ietamax +85
+  iphimin 1
+  iphimax 360 
+  eeringsFileName /your/path/to/Eop_framework/data/eerings.dat   
+[...] 
+</Input>    
+```
+
+
+ 
 
 
 ###  Run the momentum calibration
