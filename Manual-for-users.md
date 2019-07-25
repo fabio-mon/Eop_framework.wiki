@@ -85,13 +85,29 @@ Furthermore, if you want to ignore some ntuples matching the provided tags, e.g.
 ```    
 <block-name>      
    option-name option-value       
-   vector-of-options-name option-value1 option value2 ...     
+   vector-of-options-name option-value1 option-value2 ...     
    <sub-block-name>       
       other-option-name other-option-value     
    </sub-block-name>     
 </block-name>      
 ```      
 **NOTE:** the CfgManager class, which reads the config file, gives crazy behaviors when you insert tabs in the config file (to be fixed). So be very careful.    
-Important settings to be provided in the configuration file are:
+
+Important settings to be provided in the configuration file are:    
+* tree names and the corresponding file names. 
+```
+<Input>
+  treelist selected extraCalibTree  #here are the treenames
+  [...]
+  <selected> #here you provide the list of filenames containing the "selected" trees  
+    filelist selected_filename1 selected_filename2 [...]     
+  </selected> 
+  <extraCalibTree> #here you provide the list of filenames containing the "extraCalibTree" trees  
+    filelist extraCalibTree_filename1 extraCalibTree_filename2 [...]    
+  </extraCalibTree> 
+</Input>
+```
+This is indeed a template configuration file because **you have to replace the filenames list with the keywords   `SELECTED_INPUTFILE`, and `EXTRACALIBTREE_INPUTFILE`**, then `calibration.py` will take care of replacing them with the proper filenames list.    
+
 
 ###  Run the momentum calibration
