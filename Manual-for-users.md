@@ -94,7 +94,7 @@ Furthermore, if you want to ignore some ntuples matching the provided tags, e.g.
 **NOTE:** the CfgManager class, which reads the config file, gives crazy behaviors when you insert tabs in the config file (to be fixed). So be very careful.    
 
 Important settings to be provided in the configuration file are:    
-1. The tree names and the corresponding file names.
+1. **The tree names and the corresponding file names**.
 ```
 <Input>
   treelist selected extraCalibTree  #here are the treenames
@@ -109,7 +109,7 @@ Important settings to be provided in the configuration file are:
 ```
 This is indeed a template configuration file because **you have to replace the filenames list with the keywords   `SELECTED_INPUTFILE`, and `EXTRACALIBTREE_INPUTFILE`**, then `calibration.py` will take care of replacing them with the proper filenames list.    
 
-2. The event selection as a string, in the same format that you would provide to the method `TTree::Draw("variable(s)","event_selection")`, for example for barrel calibration:    
+2. **The event selection as a string**, in the same format that you would provide to the method `TTree::Draw("variable(s)","event_selection")`, for example for barrel calibration:    
 ```
 <Input>
 [...]
@@ -119,7 +119,7 @@ This is indeed a template configuration file because **you have to replace the f
 ```
 You can apply any selection on the variables stored in the "selected" or "extraCalibTree" trees.     
 
-3. Calorimeter geometry: you have to provide the file mapping the eta-rings of the endcaps (even if you are running only the barrel calibration). In addition you have to specify the boundaries of the crystal indexing. However, if you provide input ICs to the programs, e.g. after the first iteration of the algorithm, the boundaries are automatically retrieved by the input ICs and what you provide as input is ignored. Here are for example the geometry settings for the barrel:
+3. **Calorimeter geometry**: you have to provide the **file mapping the eta-rings** of the endcaps (even if you are running only the barrel calibration). In addition you have to specify the **boundaries of the crystal indexing**. However, if you provide input ICs to the programs, e.g. after the first iteration of the algorithm, the boundaries are automatically retrieved by the input ICs and what you provide as input is ignored. Here are for example the geometry settings for the barrel:
 ```
 <Input>
 [...]
@@ -130,7 +130,18 @@ You can apply any selection on the variables stored in the "selected" or "extraC
   eeringsFileName /your/path/to/Eop_framework/data/eerings.dat   
 [...] 
 </Input>    
+```     
+
+4. The momentum correction file. Once the momentum calibration is computed, you have to provide the rootfile containing the momentum corrections in the cfg:
 ```
+<Input>
+[...]
+MomentumCorrection /afs/cern.ch/user/f/fmonti/work/Eop_framework/data/EBmomentumcorrection_ulrereco2018.root
+[...] 
+</Input>    
+```     
+In the `data/` folder you should find some examples of rootfiles.
+
 
 
  
