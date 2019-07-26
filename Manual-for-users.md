@@ -32,13 +32,15 @@ In order to run the intercalibration you need:
 Once you have these things, you can run the calibration program. As in the following example:
    ```
    python python/calibration.py -o /afs/cern.ch/user/f/fmonti/work/Eop_framework/output/ulrereco2018_EB/ -l ulrereco2018_EB -e /afs/cern.ch/user/f/fmonti/work/Eop_framework/bin/ -c /afs/cern.ch/user/f/fmonti/work/Eop_framework/cfg/templateEB.cfg -N 15 
-   ```
+   ```    
+**NOTE** that all the provided path **must be absolute**      
+
 If you want a full overview of the available options, run:
    ```
    python python/calibration.py -h
    ```
 
-**NOTE** that all the provided path **must be absolute**
+
 
 ###  Set the ECALELF ntuples to be used in calibration.py
 Since the calibration should run once a year on a unique set of ntuples, **this setting is hard-coded** in `python/calibration.py`.    
