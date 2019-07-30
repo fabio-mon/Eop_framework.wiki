@@ -159,11 +159,11 @@ NOTE: if you specify the eta selection, that is simultaneously applied on both e
 ```
 <CalibrationMomentum>
   nPhiBins 360          # phi-granularity of the correction
-  rebin 10              # rebin template function and histograms before the fit. If many fits fail, this could be a solution
-#  TemplatePlotsFolder  path/to/folder/ # provide this option if you want to save the template fits
+  rebin 10              # rebin template function and histograms before the fit. If many fits fail, this could be a solution      
   doEB 1                # run momentum calibration for barrel. If you want to run the momentum calibration for the endcaps set it to 0
 </CalibrationMomentum>
 <Output>
   CalibrationMomentum_output testCalibrationMomentum.root #output file name of the momentum correction
+#  CalibrationMomentum_TemplatePlotsFolder  path/to/folder/ # provide this option if you want to save the template fits
 </Output>
 ```
