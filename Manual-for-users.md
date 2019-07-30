@@ -72,13 +72,9 @@ Assume that you need to run on all the ntuples
 and the corresponding _extracalibTree_ :     
 `/eos/cms/store/group/dpg_ecal/alca_ecalcalib/ecalelf/ntuples/13TeV/ALCARERECO/102X_dataRun2_Sep2018Rereco_harnessCorr_newReg/EGamma-*/*/*/pedNoise/unmerged/extraCalibTree-*.root`    
 Then you have to set:      
-
 [`ntuple_dir = "/eos/cms/store/group/dpg_ecal/alca_ecalcalib/ecalelf/ntuples/13TeV/ALCARERECO/102X_dataRun2_Sep2018Rereco_harnessCorr_newReg/"`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L20)     
-  
-[`tag_list = ["Run2018A","Run2018B","Run2018C","Run2018D"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L22) any string that you can find in the paths/name of your ntuples, eg., `tag_list = ["EGamma"]` could be another possibility      
-
+[`tag_list = ["Run2018A","Run2018B","Run2018C","Run2018D"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L22)` #any string that you can find in the paths/name of your ntuples, eg., `tag_list = ["EGamma"]` could be another possibility`      
 [`ntuples_type = "unmerged"`](missing link)       
-
 Furthermore, if you want to ignore some ntuples matching the provided tags, e.g., you have some ntuples in the subfolder `osolete/`, you can set:      
 [`ignored_ntuples_label_list = ["obsolete"]`](https://github.com/fabio-mon/Eop_framework/blob/b86973ef6ab2b11c5f6a06790a8d79e09d665014/python/calibration.py#L24)
 
@@ -144,9 +140,10 @@ MomentumCorrection /afs/cern.ch/user/f/fmonti/work/Eop_framework/data/EBmomentum
 ```     
 In the `data/` folder you should find some examples of rootfiles.
 
+###  Run the momentum calibration        
+To retrieve the momentum correction factors you have to run the program `bin/CalibrationMomentum.exe` with the following command:      
+```
+bin/CalibrationMomentum.exe --cfg your/path/to/the/cfgfilename.cfg
+```
 
-
- 
-
-
-###  Run the momentum calibration
+ providing a proper xml-like configuration file. 
