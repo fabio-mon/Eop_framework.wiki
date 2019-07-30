@@ -140,10 +140,30 @@ MomentumCorrection /afs/cern.ch/user/f/fmonti/work/Eop_framework/data/EBmomentum
 ```     
 In the `data/` folder you should find some examples of rootfiles.
 
-###  Run the momentum calibration        
-To retrieve the momentum correction factors you have to run the program `bin/CalibrationMomentum.exe` with the following command:      
+###  Run the momentum calibration       
+The momentum calibration is performed using Z-->ee events. The dieletron invariant mass is computed using the tracker-momentum of the electron/positron and the ECAL-energy of the positron/electron to extract a phi-dependent correction factor. One correction is extracted for the barrel, and one correction for the endcaps.        
+In order to retrieve the momentum correction factors, you have to run the program `bin/CalibrationMomentum.exe` with the following commands:      
 ```
-bin/CalibrationMomentum.exe --cfg your/path/to/the/cfgfilename.cfg
+#to run the momentum calibration for barrel      
+bin/CalibrationMomentum.exe --cfg your/path/to/the/cfgfilename.cfg      
+#to run the momentum calibration for the endcaps
+bin/CalibrationMomentum.exe --cfg your/path/to/the/cfgfilename.cfg --EE   
 ```
-
- providing a proper xml-like configuration file. 
+Many options provided in that configuration file are the same that you can find in the [template configuration file](#make-the-template-config-file) with basically the following differences:      
+1. In the event selection you don't have to apply the eta selection for barrel/endcap, because this is automatically done once you specify, or not, the --EE option (by default EE=false --> it's EB).    
+NOTE: if you specify the eta selection, that is simultaneously applied on both e+ and e-, e.g., eta<1.5 corresponds to select both e+ and e- in the barrel.     
+2. It's not a template configuration file, therefore you have to explicitly provide the path/to/filename.root that you want to use for the momentum calibration. Note that you need only ZSkim files (Z-->ee events).      
+3. Of course you don't have to provide an input momentum correction (unless you want to perform very fancy studies).
+4. By default no inputIC are provided to calibrate the momentum. However, I think this is worth a detailed study in the future, i.e., what if I extract the momentum correction on top of my ICs, and then rerun the ICs with this new momentum correction...
+5. You have to provide the following blocks of options:    
+```
+<CalibrationMomentum>
+  nPhiBins 360          # phi-granularity of the correction
+  rebin 10              # rebin template function and histograms before the fit. If many fits fail, this could be a solution
+#  TemplatePlotsFolder  path/to/folder/ # provide this option if you want to save the template fits
+  isEB 1                # extract the calibration for the barrel
+</CalibrationMomentum>
+<Output>
+  CalibrationMomentum_output testCalibrationMomentum.root #output file name of the momentum correction
+</Output>
+```
