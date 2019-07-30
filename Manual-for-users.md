@@ -145,9 +145,9 @@ The momentum calibration is performed using Z-->ee events. The dieletron invaria
 In order to retrieve the momentum correction factors, you have to run the program `bin/CalibrationMomentum.exe` with the following commands:      
 ```
 #to run the momentum calibration for barrel      
-bin/CalibrationMomentum.exe --cfg your/path/to/the/cfgfilename.cfg      
+bin/CalibrationMomentum.exe --cfg your/path/to/the/EB_cfgfilename.cfg      
 #to run the momentum calibration for the endcaps
-bin/CalibrationMomentum.exe --cfg your/path/to/the/cfgfilename.cfg --EE   
+bin/CalibrationMomentum.exe --cfg your/path/to/the/EE_cfgfilename.cfg    
 ```
 Many options provided in that configuration file are the same that you can find in the [template configuration file](#make-the-template-config-file) with basically the following differences:      
 1. In the event selection you don't have to apply the eta selection for barrel/endcap, because this is automatically done once you specify, or not, the --EE option (by default EE=false --> it's EB).    
@@ -161,7 +161,7 @@ NOTE: if you specify the eta selection, that is simultaneously applied on both e
   nPhiBins 360          # phi-granularity of the correction
   rebin 10              # rebin template function and histograms before the fit. If many fits fail, this could be a solution
 #  TemplatePlotsFolder  path/to/folder/ # provide this option if you want to save the template fits
-  isEB 1                # extract the calibration for the barrel
+  doEB 1                # run momentum calibration for barrel. If you want to run the momentum calibration for the endcaps set it to 0
 </CalibrationMomentum>
 <Output>
   CalibrationMomentum_output testCalibrationMomentum.root #output file name of the momentum correction
