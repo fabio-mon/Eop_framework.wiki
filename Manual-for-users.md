@@ -117,6 +117,14 @@ This is indeed a template configuration file because **you have to replace the f
 ```
 You can apply any selection on the variables stored in the "selected" or "extraCalibTree" trees.     
 
+4. In case of EE calibration, switch on/off the preshower correction providing the option `EScorrection`. Usually it is ON for the intercalibration, and OFF for the momentum calibration    
+```
+<Input>
+[...]
+  EScorrection 1
+[...] 
+</Input>    
+```
 3. **Calorimeter geometry**: you have to provide the **file mapping the eta-rings** of the endcaps (even if you are running only the barrel calibration). In addition you have to specify the **boundaries of the crystal indexing**. However, if you provide input ICs to the programs, e.g. after the first iteration of the algorithm, the boundaries are automatically retrieved by the input ICs and what you provide as input is ignored. Here are for example the geometry settings for the barrel:
 ```
 <Input>
@@ -150,7 +158,7 @@ bin/CalibrationMomentum.exe --cfg your/path/to/the/EB_cfgfilename.cfg
 bin/CalibrationMomentum.exe --cfg your/path/to/the/EE_cfgfilename.cfg    
 ```
 Many options provided in that configuration file are the same that you can find in the [template configuration file](#make-the-template-config-file) with basically the following differences:      
-1. In the event selection you don't have to apply the eta selection for barrel/endcap, because this is automatically done once you specify, or not, the --EE option (by default EE=false --> it's EB).    
+1. In the event selection you don't have to apply the eta selection for barrel/endcap, because this is automatically done as you provide the doEB option in the configuration file.    
 NOTE: if you specify the eta selection, that is simultaneously applied on both e+ and e-, e.g., eta<1.5 corresponds to select both e+ and e- in the barrel.     
 2. It's not a template configuration file, therefore you have to explicitly provide the path/to/filename.root that you want to use for the momentum calibration. Note that you need only ZSkim files (Z-->ee events).      
 3. Of course you don't have to provide an input momentum correction (unless you want to perform very fancy studies).
