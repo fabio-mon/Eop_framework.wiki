@@ -6,6 +6,7 @@ The compilation with cmake should be fine with much more compiler/o.s./rootversi
    mkdir build lib bin    
    chmod +x scripts/*.sh
    source scripts/setup.sh
+   cmake_reset #ignore the possible errors due to the fact that the build/ directory is empty 
    cmake_build
    ```
 The `cmake_build` command configure cmake, go in the `build` directory, and compile following the following rules:
