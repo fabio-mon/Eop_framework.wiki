@@ -1,4 +1,3 @@
-## Run ECAL intercalibration
 Running on ~10^{8} events, the code is designed to be run in parallel on multiple jobs on HTcondor queues. The python program `python/calibration.py` manages the jobs production and submission.   
 In order to run the intercalibration you need:     
 1. [to set the ECALELF ntuples to be used in `python/calibration.py`](#set-the-ecalelf-ntuples-to-be-used-in-calibrationpy)
