@@ -8,13 +8,12 @@ Code for the monitoring and calibration of the ECAL with E/p. The algorithm and 
 
 Furthermore, this code uses the very useful CfgManager class cloned from https://github.com/simonepigazzini/CfgManager to parse options from file
 
-## [[Manual for users]]
-This short manual contains the basic instructions to
-* Download and setup the code
+## Download and setup the code       
+    
+## Manual
+The manual contains the instructions to:
 * Run ECAL intercalibration
 * Run ECAL scale monitoring
 
-## [[Manual for developers]]
-This manual contains detailed information about the structure of the framework
 
 
