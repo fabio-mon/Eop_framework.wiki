@@ -11,7 +11,7 @@ The selected ntuples are always required, while the extraCalibTree ntuples are r
 
 The program runs the monitoring in 2-3 steps:
 1. Build a template distribution with the option `--buildTemplate`       
-2. Divide the dataset in (run,lumi.time) bins with approximately the same number of events     
+2. Divide the dataset in (run,lumi.time) bins with approximately the same number of events with the option `--`    
 3. Derive the ECAL scale in each bin
 
   
