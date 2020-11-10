@@ -149,7 +149,7 @@ The ECAL scale is computed in each of the defined (run, lumisection, time) bins.
 <LaserMonitoring>
   [...]
   <scaleMonitor>
-    runranges 'thettreename' 'path/to/timebin/definition/file.root' #the ttree derived with the [runDivide](#Divide-the-events-in-(run,-lumisection,-time)-bins)
+    runranges 'thettreename' 'path/to/timebin/definition/file.root' #the ttree derived with the runDivide
     Nbin_histos 500
     xmin_histos 0.8
     xmax_histos 1.4
