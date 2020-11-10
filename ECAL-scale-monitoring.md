@@ -106,10 +106,41 @@ The LaserMonitoring.exe program is designed to allow the monitoring of a large n
 variable 'energy_ECAL_ele/pAtVtxGsfEle'
 [...]
 </LaserMonitoring>
+```
 Special keywords has to be used to compute the E/p ratio and the Mee mass recomputing the supercluster energy with custom input IC. Those keywords are 'ICenergy_over_p' and 'ICMee'.
 
 # Build the template
-The template distribution will be used to derive the ECAL scale through a template fit. If you don't want to extract the energy scale through the template fit, you can skip this step. In order to build the template, a set of options have to be provided within the `<LaserMonitoring>` block. 
+The template distribution will be used to derive the ECAL scale through a template fit. If you don't want to extract the energy scale through the template fit, you can skip this step. The template is derived for the [variable monitored](#Define-variable-to-be-monitored). For now the template can not be built using the custom input IC (with the special keywords variables). --> to be fixed in the future.      
+       
+In order to build the template, a set of options regarding the binning, the range and the output have to be provided in the configuration file within the `<LaserMonitoring>` block. The output file consists in a rootfile with the distribution stored in a TH1 object.
+```
+<LaserMonitoring>
+  [...]
+  <BuildTemplate>
+    Nbin 100
+    xmin 0.5
+    xmax 2.
+    output '/home/fabio/work/Eop_framework/test/monitoring_template_test1.root'
+  </BuildTemplate>
+  [...]
+</LaserMonitoring>
+```      
+NOTE: the template production is merely a wrapping of the TTree::Draw() function. In principle it can be done easily also without this machinery. 
 
-NOTE: for now the template can not be built using the custom input IC (with the special keywords variables). --> to be fixed in the future 
+# Divide the events in (run, lumisection, time) bins 
+The bins are required to have a number of electrons approximately equal to a give value, and to a time duration smaller than a given threshold. The number of events can exceed the number provided because the events of a lumisection are forced to stay in the same bin. A block of options should be defined in the configuration file within the `<LaserMonitoring>` block:
+```
+<LaserMonitoring>
+  [...]
+  <RunDivide>
+    Nevmax_bin 10000
+    maxduration 60 #in hours
+    output '/home/fabio/work/Eop_framework/test/monitoring_runranges_test1.root'
+  </RunDivide>
+  [...]
+</LaserMonitoring>
+```      
+The output consists in a rootfile containing a TTree. Each tree entry corresponds to a bin, and store the basic information of the bin, e.g., runmin, runmax, timemin, timemax, number of events, etc...       
+Alternatively, a [simple standalone macro](https://github.com/fabio-mon/Eop_framework/blob/master/macros/SplitEventsByLumi.C) can be used to derive the (run, lumisection, time) bins based only on the integrated luminosity, i.e. bins corresponding to the same integrated luminosity.
+ 
 
