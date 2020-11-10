@@ -8,12 +8,12 @@ The program runs the monitoring in 2-3 steps:
 ```
 bin/LaserMonitoring.exe --cfg path/to/configfilename.cfg --buildTemplate --runDivide --scaleMonitor 
 ```
-The configuration file defines the input ntuples to be used, the event selection criteria, possible (time-dependent) input IC, and the settings to run the requested step. An example of configuration file is provided in [here](https://github.com/fabio-mon/Eop_framework/blob/master/cfg/monitoring_test2_withIC.cfg).          
-
+The configuration file defines the input ntuples to be used, the event selection criteria, possible (time-dependent) input IC, and the settings to run the requested step. An example of configuration file is provided in [here](https://github.com/fabio-mon/Eop_framework/blob/master/cfg/monitoring_test2_withIC.cfg).         
+        
 The three steps can be run simultaneously or separately. This is useful for example when the template distributions are already available, or the (run,lumisection,time) bins are already defined.       
    
 This executive guide will focus on the description of the configuration file option:
-* Basic input settings
+* [[Basic input settings]]
 * Build the template
 * Dataset division in (run,lumisection,time) bins  
 * ECAL scale derivation       
@@ -89,8 +89,21 @@ with the syntax `runmin lumisectionmin runmax lumisectionmax path/to/textIC.txt`
 315721	31	316058	410	/eos/user/f/fmonti/www/EOverpMonitoring/IC2.txt
 ```
 
+## Label 
+The label controls the name of the output objects in the rootfiles.
+```
+<Input>
+[...]
+  label mymonitoringtest    
+[...] 
+</Input>    
+```
 
-This distribution will be used in the last step to build a template function to extract the energy scale from a template fit. If you don't want to extract the energy scale through the template fit, you can skip this test. 
-2.   
+# Define variable to be monitored
+The LaserMonitoring.exe program is designed to allow the monitoring of a large number of observables, as for example the E/p ratio, the Zee-mass, or the average laser correction.   
+
+# Build the template
+The template distribution will be used to derive the ECAL scale through a template fit. If you don't want to extract the energy scale through the template fit, you can skip this step. 
+
 
 
