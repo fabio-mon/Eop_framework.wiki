@@ -143,4 +143,8 @@ The bins are required to have a number of electrons approximately equal to a giv
 The output consists in a rootfile containing a TTree. Each tree entry corresponds to a bin, and store the basic information of the bin, e.g., runmin, runmax, timemin, timemax, number of events, etc...       
 Alternatively, a [simple standalone macro](https://github.com/fabio-mon/Eop_framework/blob/master/macros/SplitEventsByLumi.C) can be used to derive the (run, lumisection, time) bins based only on the integrated luminosity, i.e. bins corresponding to the same integrated luminosity.
  
+# Compute the ECAL scale       
+The ECAL scale is computed in each of the defined (run, lumisection, time) bins. For each time bin the distribution of the [monitored variable] (#Define-variable-to-be-monitored) is built. Afterwards, different estimators can be used to measure the central value of the distribution which are mean, median, and template fit.  The binning and the range of the distributions, as well as the estimators are defined through a specifi block in the configuration file within the `<LaserMonitoring>` block:
 
+
+ 
