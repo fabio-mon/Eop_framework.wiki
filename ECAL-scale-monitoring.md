@@ -14,9 +14,10 @@ The three steps can be run simultaneously or separately. This is useful for exam
    
 This executive guide will focus on the description of the configuration file option:
 * [[Basic input settings]]
-* Build the template
-* Dataset division in (run,lumisection,time) bins  
-* ECAL scale derivation       
+* [[Define variable to be monitored]]
+* [[Build the template]]
+* [[Divide the events in (run, lumisection, time) bins]]  
+* [[Compute the ECAL scale]]       
 
 Typically, during the Run 2 the machinery is run for the EB with harness granularity (100/200 crystals) to derive the harness corrections. Python scripts are defined to handle the bin/LaserMonitoring.exe execution and the derivation of the harness corrections as described in the Page [[Harness corrections]].
 
