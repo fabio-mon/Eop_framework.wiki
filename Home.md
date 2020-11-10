@@ -37,6 +37,6 @@ The `cmake_build` command configure cmake, go in the `build` directory, and comp
 The manual contains the instructions to:
 * Run [[ECAL intercalibration]]
 * Run [[ECAL scale monitoring]]
-
+* Compute [[Harness corrections]]
 
 
