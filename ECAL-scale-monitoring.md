@@ -20,8 +20,8 @@ This executive guide will focus on the description of the configuration file opt
 
 Typically, during the Run 2 the machinery is run for the EB with harness granularity (100/200 crystals) to derive the harness corrections. Python scripts are defined to handle the bin/LaserMonitoring.exe execution and the derivation of the harness corrections as described in the Page [[Harness corrections]].
 
-## Basic input settings       
-### Input ntuples     
+# Basic input settings       
+## Input ntuples     
 As extensively discussed in the [ECAL Calibration Section](#set-the-ecalelf-ntuples-to-be-used-in-calibrationpy), 
 there are two different types of ECALELF ntuples:
 * **selected** that contain the supercluster info
@@ -40,7 +40,7 @@ In `bin/LaserMonitoring.exe` the selected ntuples are always required, while the
 </Input>      
 ```
 
-### Event selection criteria
+## Event selection criteria
 As for the ECAL calibration configfile, the selection criteria are provided as a string in the same format that you would provide to the method TTree::Draw("variable(s)","event_selection"). The selection criteria are applied to all the electrons of the event. For example to select the electrons in the barrel:
 ```
 <Input>
@@ -51,8 +51,10 @@ As for the ECAL calibration configfile, the selection criteria are provided as a
 ```
 You can apply any selection on the variables stored in the "selected" or "extraCalibTree" trees.
 
-### Input (time-dependent) IC      
+## Input (time-dependent) IC      
 The ECAL energy scale, as well as the template functions can be derived on top of time-dependent or constant input IC. 
+* Constant input IC: they can be provided as TH2 objects in .root files or as .txt files  
+
 
 This distribution will be used in the last step to build a template function to extract the energy scale from a template fit. If you don't want to extract the energy scale through the template fit, you can skip this test. 
 2.   
