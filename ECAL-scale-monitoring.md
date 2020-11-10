@@ -13,11 +13,11 @@ The configuration file defines the input ntuples to be used, the event selection
 The three steps can be run simultaneously or separately. This is useful for example when the template distributions are already available, or the (run,lumisection,time) bins are already defined.       
    
 This executive guide will focus on the description of the configuration file option:
-* [[Basic input settings]]
-* [[Define variable to be monitored]]
-* [[Build the template]]
-* [[Divide the events in (run, lumisection, time) bins]]  
-* [[Compute the ECAL scale]]       
+* [Basic input settings](#basic-input-settings)
+* [Define variable to be monitored](#define-variable-to-be-monitored)
+* [Build the template](#build-the-template)
+* [Divide the events in (run, lumisection, time) bins](#divide-the-events-in-run-lumisection-time-bins)
+* [Compute the ECAL scale](#compute-the-ecal-scale)       
 
 Typically, during the Run 2 the machinery is run for the EB with harness granularity (100/200 crystals) to derive the harness corrections. Python scripts are defined to handle the bin/LaserMonitoring.exe execution and the derivation of the harness corrections as described in the Page [[Harness corrections]].
 
