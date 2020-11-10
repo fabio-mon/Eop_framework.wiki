@@ -144,7 +144,36 @@ The output consists in a rootfile containing a TTree. Each tree entry correspond
 Alternatively, a [simple standalone macro](https://github.com/fabio-mon/Eop_framework/blob/master/macros/SplitEventsByLumi.C) can be used to derive the (run, lumisection, time) bins based only on the integrated luminosity, i.e. bins corresponding to the same integrated luminosity.
  
 # Compute the ECAL scale       
-The ECAL scale is computed in each of the defined (run, lumisection, time) bins. For each time bin the distribution of the [monitored variable] (#Define-variable-to-be-monitored) is built. Afterwards, different estimators can be used to measure the central value of the distribution which are mean, median, and template fit.  The binning and the range of the distributions, as well as the estimators are defined through a specifi block in the configuration file within the `<LaserMonitoring>` block:
-
-
+The ECAL scale is computed in each of the defined (run, lumisection, time) bins. For each bin the distribution of the [monitored variable] (#Define-variable-to-be-monitored) is built. Afterwards, different estimators can be used to measure the central value of the distribution which are mean, median, and template fit.  The binning and the range of the distributions, as well as the estimators are defined through a specific block+sub-blocks in the configuration file within the `<LaserMonitoring>` block:
+```
+<LaserMonitoring>
+  [...]
+  <scaleMonitor>
+    runranges 'thettreename' 'path/to/timebin/definition/file.root' #the ttree derived with the [runDivide](#Divide-the-events-in-(run,-lumisection,-time)-bins)
+    Nbin_histos 500
+    xmin_histos 0.8
+    xmax_histos 1.4
+    MonitoredScales Eop_templatefit Eop_mean Eop_median #all the estimator names should be written here and then defined later in sub-blocks
+    output /path/to/output/file.root
+    outputmethod 'RECREATE'
+    <Eop_mean>
+      method mean
+    </Eop_mean>
+    <Eop_median>
+      method median
+    </Eop_median>
+    <Eop_templatefit>
+      method templatefit
+      template 'thetemplatename' 'path/to/template/file.root'
+      xmin_fit 0.81
+      xmax_fit 1.39
+      fitoptions 'QRL+'
+      Ntrialfit 10 #number of attempts for the fit in case it does not converge    
+      fitplots_folder 'path/to/output/folder/for/fits/' #if not specified no plots of fits will be produced 
+    </Eop_templatefit>
+  </scaleMonitor>
+  [...]
+</LaserMonitoring>
+```
+The output consist in a rootfile containing a TTree. Each tree entry correspond to a (run, lumisection, time) bin and has a branch pair for each defined estimator: 'scale_<estimatorname>' and 'scaleunc_<estimatorname>' corresponding to the scale value and its uncertainty, respectively. 
  
