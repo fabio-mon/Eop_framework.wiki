@@ -24,7 +24,7 @@ Typically, during the Run 2 the machinery is run for the EB with harness granula
 ## Input ntuples     
 As extensively discussed in the [ECAL Calibration Section](#set-the-ecalelf-ntuples-to-be-used-in-calibrationpy), 
 there are two different types of ECALELF ntuples:
-* **selected** that contain the supercluster info
+* **selected** that contain the supercluster info 
 * **extraCalibTree** that contain the rechit info     
 In `bin/LaserMonitoring.exe` the selected ntuples are always required, while the extraCalibTree ntuples are required only when re-computing the supercluster energy with (time-dependent) input IC. The input ntuples can be provided in the configuration file in the <Input> block in the following way:
 ```
@@ -53,7 +53,41 @@ You can apply any selection on the variables stored in the "selected" or "extraC
 
 ## Input (time-dependent) IC      
 The ECAL energy scale, as well as the template functions can be derived on top of time-dependent or constant input IC. 
-* Constant input IC: they can be provided as TH2 objects in .root files or as .txt files  
+### Constant input IC as TH2 objects in .root files. 
+```
+<Input>
+[...]
+  inputIC 'objectname' path/to/file.root    
+[...] 
+</Input>    
+```
+if 'objectname' contains the label 'EEp'('EEP') or 'EEm'('EEM'), the IC will be assigned to the EE+ or EE- channels, respectively, otherwise the IC wil be assigned by default to the EB channels.
+ 
+### Constant input IC as text files
+```
+<Input>
+[...]
+  inputIC txtIC path/to/ICfile.txt    
+[...] 
+</Input>    
+```
+The text file must have the standard syntax `ix iy iz ICvalue ICvalueuncertainty` 
+
+### Time-dependent input IC     
+```
+<Input>
+[...]
+  inputIC txtICdictionary path/to/ICdictionaryfile.txt    
+[...] 
+</Input>    
+```
+The IC dictionary file defines (run,lumisection) intervals and the path to the corresponding txtIC file
+with the syntax `runmin lumisectionmin runmax lumisectionmax path/to/textIC.txt`. For example:
+```
+314472	53	315506	111	/eos/user/f/fmonti/www/EOverpMonitoring/IC0.txt
+315509	1	315713	1128	/eos/user/f/fmonti/www/EOverpMonitoring/IC1.txt
+315721	31	316058	410	/eos/user/f/fmonti/www/EOverpMonitoring/IC2.txt
+```
 
 
 This distribution will be used in the last step to build a template function to extract the energy scale from a template fit. If you don't want to extract the energy scale through the template fit, you can skip this test. 
