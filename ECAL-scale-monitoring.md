@@ -100,10 +100,16 @@ The label controls the name of the output objects in the rootfiles.
 ```
 
 # Define variable to be monitored
-The LaserMonitoring.exe program is designed to allow the monitoring of a large number of observables, as for example the E/p ratio, the Zee-mass, or the average laser correction.   
+The LaserMonitoring.exe program is designed to allow the monitoring of a large number of observables, as for example the E/p ratio, the Zee-mass, or the average laser correction. The variable to be monitored can be any variable in the selected and extracalibtree ntuples or a function of them. The variable is defined in the configuration file within the `<LaserMonitoring>` block. For example to monitor the electron E/p ratio:
+```
+<LaserMonitoring>
+variable 'energy_ECAL_ele/pAtVtxGsfEle'
+[...]
+</LaserMonitoring>
+Special keywords has to be used to compute the E/p ratio and the Mee mass recomputing the supercluster energy with custom input IC. Those keywords are 'ICenergy_over_p' and 'ICMee'.
 
 # Build the template
-The template distribution will be used to derive the ECAL scale through a template fit. If you don't want to extract the energy scale through the template fit, you can skip this step. 
+The template distribution will be used to derive the ECAL scale through a template fit. If you don't want to extract the energy scale through the template fit, you can skip this step. In order to build the template, a set of options have to be provided within the `<LaserMonitoring>` block. 
 
-
+NOTE: for now the template can not be built using the custom input IC (with the special keywords variables). --> to be fixed in the future 
 
