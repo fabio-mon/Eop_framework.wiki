@@ -72,6 +72,11 @@ An example command is:
 ```
 python python/harness_monitoring.py --label testthemonitoring --outdir /absolute/path/to/output/directory/ --exedir /absolute/path/to/executable/directory/ --cfg path/to/templateconfigfile.cfg --task runDivide,scaleMonitor 
 ```
-for the full set of potions you can execute `python python/harness_monitoring.py --help`
+for the full set of options you can execute `python python/harness_monitoring.py --help`        
+       
+In case of a succesfull completion of the jobs, in the output folder you should have one folder for each harness. In each harness folder are the output rootfiles produced by the LaserMonitoring.exe program.  
 
 # Extract the harness corrections
+The harness correction can be derived in two independent ways:
+* A fit of a linear function to the E/p scale as a function of the integrated luminosity. This is the default approach used for the Run 2 Ultra Legacy
+* 
