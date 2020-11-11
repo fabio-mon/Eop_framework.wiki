@@ -67,7 +67,7 @@ The output folder, which should be provided to the harness_monitoring.py script,
 ```
 The BuildTemplate does not have such a keyword for the output file because typycally it is run only once, possibly with a different spatial granularity (merging more harnesses), or with a smaller dataset (e.g. only the first 30/fb of the year).     
 
-##Run [python/harness_monitoring.py](https://github.com/fabio-mon/Eop_framework/blob/master/python/harness_monitoring.py)
+## Run [python/harness_monitoring.py](https://github.com/fabio-mon/Eop_framework/blob/master/python/harness_monitoring.py)       
 An example command is:
 ```
 python python/harness_monitoring.py --label testthemonitoring --outdir /absolute/path/to/output/directory/ --exedir /absolute/path/to/executable/directory/ --cfg path/to/templateconfigfile.cfg --task runDivide,scaleMonitor 
