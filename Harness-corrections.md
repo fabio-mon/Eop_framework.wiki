@@ -20,7 +20,7 @@ An electron is associated to an harness if the supercluster seed belongs to that
   label IEta_IETAMIN_IETAMAX_IPhi_IPHIMIN_IPHIMAX
   selection '(xSeedSC) >= IETAMIN && (xSeedSC) <= IETAMAX && (ySeedSC) >= IPHIMIN && (ySeedSC) <= IPHIMAX && abs(chargeEle)==1 && abs(etaEle) < 1.47'
   [...]
-<\Input>
+</Input>
 ```
 
 ### Input files
@@ -44,5 +44,34 @@ tag_list = ["Run2018A","Run2018B","Run2018C","Run2018D"]
 #ntuples containing anywhere in the path these labels will be ignored (eg corrupted files within the given tag_list)        
 ignored_ntuples_label_list = ["obsolete","failed"]
 ```
+
+### Input/output
+In the <BuildTemplate>, <RunDivide>, and <scaleMonitor> blocks of the template configuration file, the input and output should be properly named to avoid to overwrite the same target file. The keywords 'OUTPUT_RUNDIVIDE' and 'OUTPUT_SCALEMONITORING' can be used in the template configuration file to let the script define automatically the output targets.      
+The output folder, which should be provided to the harness_monitoring.py script, can also be used in the template configuration file through the keyword 'OUTPUT_FOLDER'.
+
+```
+<LaserMonitoring>
+  [...]
+  <RunDivide>
+    [...]
+    output OUTPUT_RUNDIVIDE
+  </RunDivide>
+
+  <scaleMonitor>
+    runranges OUTPUT_RUNDIVIDE
+    output OUTPUT_SCALEMONITORING
+    fitplots_folder 'OUTPUT_FOLDER/'
+    [...]
+  </scaleMonitor>
+</LaserMonitoring>
+```
+The BuildTemplate does not have such a keyword for the output file because typycally it is run only once, possibly with a different spatial granularity (merging more harnesses), or with a smaller dataset (e.g. only the first 30/fb of the year).     
+
+##Run [python/harness_monitoring.py](https://github.com/fabio-mon/Eop_framework/blob/master/python/harness_monitoring.py)
+An example command is:
+```
+python python/harness_monitoring.py --label testthemonitoring --outdir /absolute/path/to/output/directory/ --exedir /absolute/path/to/executable/directory/ --cfg path/to/templateconfigfile.cfg --task runDivide,scaleMonitor 
+```
+for the full set of potions you can execute `python python/harness_monitoring.py --help`
 
 # Extract the harness corrections
