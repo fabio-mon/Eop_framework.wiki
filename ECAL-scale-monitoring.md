@@ -136,12 +136,15 @@ The bins are required to have a number of electrons approximately equal to a giv
   <RunDivide>
     Nevmax_bin 10000
     maxduration 60 #in hours
+    lumifilename '/afs/cern.ch/user/f/fmonti/work/Eop_framework/data/intlumi_vs_time2018.root'
     output '/home/fabio/work/Eop_framework/test/monitoring_runranges_test1.root'
   </RunDivide>
   [...]
 </LaserMonitoring>
 ```      
-The output consists in a rootfile containing a TTree. Each tree entry corresponds to a bin, and store the basic information of the bin, e.g., runmin, runmax, timemin, timemax, number of events, etc...       
+It is also possible to provide an input rootfile containing the integrated luminosity as a function of time with the option "lumifilename". This allows the inclusion in the output of the integrated luminosity information for each bin. The lumifilename can be produced with the simple macro [macros/BuildLumiGraph.C](https://github.com/fabio-mon/Eop_framework/blob/master/macros/BuildLumiGraph.C).      
+      
+The runDivide output consists in a rootfile containing a TTree. Each tree entry corresponds to a bin, and store the basic information of the bin, e.g., runmin, runmax, timemin, timemax, number of events, etc...       
 Alternatively, a [simple standalone macro](https://github.com/fabio-mon/Eop_framework/blob/master/macros/SplitEventsByLumi.C) can be used to derive the (run, lumisection, time) bins based only on the integrated luminosity, i.e. bins corresponding to the same integrated luminosity.
  
 # Compute the ECAL scale       
