@@ -102,9 +102,22 @@ The command options are explained below:
 * `--yuncname` is the TTree branch name of the y uncertainty
 * `--t_min` and `--t_max` to consider only the (run, lumi, time) bins within that time interval. The time must be provided as unix timestamp (you can use [this website](https://www.unixtimestamp.com/index.php) for conversion)
 
-## Extract the harness correction from a fit      
+## Harness corrections from a fit with a linear function      
 A command as below should be used:
 ```
-python python/harness_corrections.py --DrawPlots -i /harness/monitoring/output/folder/ -x '0.5*(timemin+timemax)' --t_min 1522540800 --t_max 1537056000 -y scale_Eop_median --yuncname scale_unc_Eop_median --outdir /path/to/output/folder/
+python python/harness_corrections.py --LinearFit -i /harness/monitoring/output/folder/ -x '0.5*(intlumimin+intlumimax)' --t_min 1522540800 --t_max 1537056000 -y scale_Eop_templatefit --yuncname scale_unc_Eop_templatefit --outdir /path/to/output/folder/
 ```
-This command perform a fit for each harness. The `t_min` and `t_max` options set the fit range (in terms of time). The output consist in two text files, one containing the slopes, and the other containing the intercepts. In addition, a set of plots is also produced. 
+This command perform a fit for each harness. The `t_min` and `t_max` options set the fit range (in terms of time). The output consist in two text files, one containing the slopes, and the other containing the intercepts (FIXME: this has to be ported from the old program version). In addition, the plots of the fits, as well as summary plots of the resulting drifts in the EB and the fits qualities are also produced.     
+
+## Point-like harness corrections
+This correction has been mainly implemented for studies for the Run 3. NOTE: This requires to use the same (run, lumisection, time) binning for all the harnesses.      
+A command as below should be used:     
+```
+python python/harness_corrections.py --GetPointCorrections -i /harness/monitoring/output/folder/ --t_min 1522540800 --t_max 1537056000  --outdir /path/to/output/folder/
+```
+The output consists in: 
+* Text files (one for each run-lumisection-time bin) containing the IC for the ECAL channels. The ICs correspond to the inverse of the E/p scale in the harness region to which the channel belongs.
+* A IC dictionary file that associates to each (run, lumisection, time) bin the path to the corresponding IC text file. This can be provided as "inputIC" to the LaserMonitorin.exe program, as described [here](#input-time-dependent-ic), for closure tests.         
+
+
+
