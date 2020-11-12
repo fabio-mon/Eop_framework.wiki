@@ -77,6 +77,11 @@ for the full set of options you can execute `python python/harness_monitoring.py
 In case of a succesfull completion of the jobs, in the output folder you should have one folder for each harness. In each harness folder are the output rootfiles produced by the LaserMonitoring.exe program.  
 
 # Extract the harness corrections
-The harness correction can be derived in two independent ways:
-* A fit of a linear function to the E/p scale as a function of the integrated luminosity. This is the default approach used for the Run 2 Ultra Legacy
-* 
+The python script [python/harness_corrections.py](https://github.com/fabio-mon/Eop_framework/blob/master/python/harness_corrections.py) is defined to extract the harness corrections from the output of the harness monitoring jobs, and possibly produce useful plots.     
+      
+The harness correction can be derived in two different ways:
+* A fit of a linear function to the E/p scale as a function of the integrated luminosity. This is the default approach used for the Run 2 Ultra Legacy.
+* A point correction: in a (run, lumisection) the correction is equal to the inverse of the E/p scale extracted in that (run, lumisection, time) bin for that harness. This requires to use the same (run, lumisection, time) binning for all the harnesses.       
+
+
+   
