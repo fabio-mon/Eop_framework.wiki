@@ -117,7 +117,7 @@ python python/harness_corrections.py --GetPointCorrections -i /harness/monitorin
 ```
 The output consists in: 
 * Text files (one for each run-lumisection-time bin) containing the IC for the ECAL channels. The ICs correspond to the inverse of the E/p scale in the harness region to which the channel belongs.
-* A IC dictionary file that associates to each (run, lumisection, time) bin the path to the corresponding IC text file. This can be provided as "inputIC" to the LaserMonitorin.exe program, as described [here](#input-time-dependent-ic), for closure tests.         
+* A IC dictionary file that associates to each (run, lumisection, time) bin the path to the corresponding IC text file. This can be provided as "inputIC" to the LaserMonitorin.exe program, as described [here](ECAL-scale-monitoring#input-time-dependent-ic), for closure tests.         
 
 
 
