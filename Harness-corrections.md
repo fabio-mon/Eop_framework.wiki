@@ -77,11 +77,34 @@ for the full set of options you can execute `python python/harness_monitoring.py
 In case of a succesfull completion of the jobs, in the output folder you should have one folder for each harness. In each harness folder are the output rootfiles produced by the LaserMonitoring.exe program.  
 
 # Extract the harness corrections
-The python script [python/harness_corrections.py](https://github.com/fabio-mon/Eop_framework/blob/master/python/harness_corrections.py) is defined to extract the harness corrections from the output of the harness monitoring jobs, and possibly produce useful plots.     
-      
 The harness correction can be derived in two different ways:
 * A fit of a linear function to the E/p scale as a function of the integrated luminosity. This is the default approach used for the Run 2 Ultra Legacy.
-* A point correction: in a (run, lumisection) the correction is equal to the inverse of the E/p scale extracted in that (run, lumisection, time) bin for that harness. This requires to use the same (run, lumisection, time) binning for all the harnesses.       
+* A point correction: in a (run, lumisection) the correction is equal to the inverse of the E/p scale extracted in that (run, lumisection, time) bin for that harness. This requires to use the same (run, lumisection, time) binning for all the harnesses.  
+      
+The python script [python/harness_corrections.py](https://github.com/fabio-mon/Eop_framework/blob/master/python/harness_corrections.py) is defined to extract the harness corrections from the output of the harness monitoring jobs, and possibly produce useful plots.    
 
+## Make plots of harness drift
+The following commands can be used to produce the plots:
+you can draw a set of default plots with the option `--DrawDefaultPlots`, as:
+```
+python python/harness_corrections.py --DrawDefaultPlots -i /harness/monitoring/output/folder/ -x '0.5*(timemin+timemax)' --t_min 1522540800 --t_max 1537056000 --outdir /path/to/output/folder/
+```
+NOTE: this requires to have in the trees the branches 'scale_Eop_mean', 'scale_Eop_median', 'scale_Eop_templatefit' obtained through a [proper definition of the monitored scale names](https://github.com/fabio-mon/Eop_framework/blob/7ccab2cf0e5a45bdad1bc7db772e9fe18ec13135/cfg/monitoring_template.cfg#L33)        
 
-   
+Specific plots for the defined estimator can be produced with the option `--DrawPlots`, as:      
+```
+python python/harness_corrections.py --DrawPlots -i /harness/monitoring/output/folder/ -x '0.5*(timemin+timemax)' --t_min 1522540800 --t_max 1537056000 -y scale_Eop_median --yuncname scale_unc_Eop_median --outdir /path/to/output/folder/
+```
+
+The command options are explained below:
+* `-x` is the TTree branch name of the variable appearing on the x axis in the plots. In some default plots the timemin and timemax is used. For now no uncertainty on the x values is assumed --> this can be modified in the future.
+* `-y` is the TTree branch name of the variable appearing on the y axis in the plots. In the default plots 'scale_Eop_mean', 'scale_Eop_median', 'scale_Eop_templatefit' are used instead.
+* `--yuncname` is the TTree branch name of the y uncertainty
+* `--t_min` and `--t_max` to consider only the (run, lumi, time) bins within that time interval. The time must be provided as unix timestamp (you can use [this website](https://www.unixtimestamp.com/index.php) for conversion)
+
+## Extract the harness correction from a fit      
+A command as below should be used:
+```
+python python/harness_corrections.py --DrawPlots -i /harness/monitoring/output/folder/ -x '0.5*(timemin+timemax)' --t_min 1522540800 --t_max 1537056000 -y scale_Eop_median --yuncname scale_unc_Eop_median --outdir /path/to/output/folder/
+```
+This command perform a fit for each harness. The `t_min` and `t_max` options set the fit range (in terms of time). The output consist in two text files, one containing the slopes, and the other containing the intercepts. In addition, a set of plots is also produced. 
